@@ -1,0 +1,16 @@
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*~
+.idea/
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+credentials.json
+secrets.toml
+dist/
+tmp/

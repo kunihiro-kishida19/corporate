@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-55QTMHWXX0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-55QTMHWXX0');</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; img-src 'self' data:; connect-src 'self' https://formspree.io https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com;">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>セキュリティ脆弱性診断 | Balcony合同会社 - Webアプリ・API・クラウド・生成AI対応</title>
+<meta name="description" content="金融機関・SIerへの導入実績。OpenAI・Grok・Anthropicのレッドチーム経験者が、AIと人間の二段構えで診断します。Webアプリ・API・クラウド・生成AI/LLMシステムに対応し、再現手順と修正方針を明記した報告書を提出します。">
+<meta name="author" content="Balcony合同会社">
+<link rel="canonical" href="https://balcony.co.jp/security/">
+<!-- OGP -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Balcony合同会社">
+<meta property="og:title" content="セキュリティ脆弱性診断サービス | Balcony合同会社">
+<meta property="og:description" content="金融機関・SIerへの導入実績。OpenAI・Grok・Anthropicのレッドチーム経験者が、AIと人間の二段構えで診断します。Webアプリ・API・クラウド・生成AI/LLMシステムに対応し、再現手順と修正方針を明記した報告書を提出します。">
+<meta property="og:url" content="https://balcony.co.jp/security/">
+<meta property="og:image" content="https://balcony.co.jp/img/corporate_LOGO/Balcony_B1.png">
+<meta property="og:locale" content="ja_JP">
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="セキュリティ脆弱性診断サービス | Balcony合同会社">
+<meta name="twitter:description" content="金融機関・SIerへの導入実績。OpenAI・Grok・Anthropicのレッドチーム経験者が、AIと人間の二段構えで診断します。Webアプリ・API・クラウド・生成AI/LLMシステムに対応し、再現手順と修正方針を明記した報告書を提出します。">
+<meta name="twitter:image" content="https://balcony.co.jp/img/corporate_LOGO/Balcony_B1.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Bebas+Neue&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<link rel="stylesheet" href="style.css">
+<!-- JSON-LD Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "name": "Balcony セキュリティ脆弱性診断",
+      "description": "金融機関・SIerへの導入実績。OpenAI・Grok・Anthropicのレッドチーム経験者が、AIと人間の二段構えで診断します。Webアプリ・API・クラウド・生成AI/LLMシステムに対応し、再現手順と修正方針を明記した報告書を提出します。",
+      "url": "https://balcony.co.jp/security/",
+      "provider": {"@id": "https://balcony.co.jp/#organization"},
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "診断サービス一覧",
+        "itemListElement": [
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Webアプリ診断", "description": "認証・認可・入力検証・セキュリティヘッダ・業務ロジックの包括的検証"}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "API診断", "description": "APIエンドポイントの認証・認可・データ保護検証"}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "クラウド診断", "description": "AWS/GCP/Azureの設定・構成セキュリティ監査"}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "プラットフォーム診断", "description": "サーバー・ネットワーク基盤の安全性確認"}}
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "金融機関でも利用できますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。信用金庫を含む金融機関への導入実績があります。監査・当局対応の説明資料として利用できる品質の報告書を提出し、本番環境への影響を最小化した診断スケジュールにも対応します。"}},
+        {"@type": "Question", "name": "診断期間はどのくらいかかりますか？", "acceptedAnswer": {"@type": "Answer", "text": "診断対象の規模や複雑さにより異なりますが、概ね1か月〜2か月程度が目安です。まずはヒアリングの上、スコープに合わせた見積をご提示します。"}},
+        {"@type": "Question", "name": "本番環境での診断はできますか？", "acceptedAnswer": {"@type": "Answer", "text": "本番環境・ステージング環境どちらでも対応可能です。本番環境での診断は業務影響を最小化するスケジュール調整を行い、破壊的な操作は原則行いません。"}},
+        {"@type": "Question", "name": "診断結果はどのような形式で受け取れますか？", "acceptedAnswer": {"@type": "Answer", "text": "発見した脆弱性ごとに、深刻度・再現手順・影響範囲・修正方針を記載した最終報告書をご提出します。また、重大な脆弱性は中間レポートとして都度即時共有します。"}},
+        {"@type": "Question", "name": "費用の目安はどのくらいですか？", "acceptedAnswer": {"@type": "Answer", "text": "診断対象の規模・スコープによって大きく異なるため、まずは無料ヒアリングの上でお見積りをご提示しています。初回相談・見積は費用が発生しません。"}}
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://balcony.co.jp/"},
+        {"@type": "ListItem", "position": 2, "name": "セキュリティ脆弱性診断", "item": "https://balcony.co.jp/security/"}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<!-- TOAST POPUP -->
+<div id="toast-popup" role="alert" aria-live="polite">
+  <div class="toast-icon">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 6 9 17l-5-5"/>
+    </svg>
+  </div>
+  <div class="toast-body">
+    <div class="toast-title">送信が完了しました</div>
+    <div class="toast-sub">内容を受け付けました。担当者よりご連絡いたします。</div>
+  </div>
+  <div class="toast-bar"></div>
+</div>
+
+<!-- FLOATING CTA -->
+<div class="float-cta" id="float-cta">
+  <span class="float-cta-text">まずは無料相談から</span>
+  <a href="#contact">お問い合わせ →</a>
+</div>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="../" style="font-size:14px;opacity:0.6">← Balcony Corporate</a>
+  <a href="#diff">強み</a>
+  <a href="#services">診断内容</a>
+  <a href="#ai">AI対応</a>
+  <a href="#deliverables">成果物</a>
+  <a href="#free-diag">無料診断</a>
+  <a href="#faq">FAQ</a>
+  <a href="../blog/" data-page="blog" onclick="closeMenu()">Blog</a>
+  <a href="#contact" class="m-cta">お問い合わせ</a>
+</div>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a href="../" class="nav-logo">BALCONY</a>
+  <div class="nav-links">
+    <a href="../" style="font-size:11px;letter-spacing:1px;opacity:0.7;text-transform:none">← Corporate Top</a>
+    <a href="#diff"         data-section="diff">強み</a>
+    <a href="#services"     data-section="services">診断内容</a>
+    <a href="#ai"           data-section="ai">AI対応</a>
+    <a href="#deliverables" data-section="deliverables">成果物</a>
+    <a href="#free-diag"    data-section="free-diag">無料診断</a>
+    <a href="#faq"          data-section="faq">FAQ</a>
+    <a href="#contact" class="nav-cta" data-section="contact">お問い合わせ</a>
+  </div>
+  <button type="button" class="hamburger" id="hamburger" aria-label="メニュー">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="hero">
+  <!-- LEFT: 見出し部（ターミナルはこの下の行に揃える） -->
+  <div class="hero-head">
+    <div class="hero-eyebrow"><a href="../" class="corporate-back-link" style="color:inherit;text-decoration:none;opacity:0.7;transition:opacity 0.2s">Balcony Corporate</a><span style="opacity:0.4;margin:0 8px">/</span>Security Service</div>
+    <h1 class="hero-title">
+      <span class="la">WHITE</span>
+      <span class="ln">HACKER</span>
+      <span class="ld">SECURITY</span>
+    </h1>
+  </div>
+
+  <!-- LEFT: 本文部（ターミナルと同じ行に配置される） -->
+  <div class="hero-body">
+    <p class="hero-catch">脆弱性を、攻撃者より先に見つける。</p>
+    <p class="hero-subtitle" id="hero-subtitle">
+      <strong>OpenAI・Grok・Anthropicのレッドチーム経験者</strong>が、<strong>AIと人間の二段構え</strong>で診断します。<strong>金融機関・SIerへの導入実績</strong>を持つ診断チームが、生成AIシステムを含む最新の攻撃手法に基づいた精密な脆弱性診断を提供します。
+    </p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-primary">無料相談を申し込む</a>
+      <a href="../report/sample.html" class="btn-secondary">診断内容サンプルを見る</a>
+    </div>
+    <!-- 信頼バッジ -->
+    <div class="trust-badges">
+      <div class="trust-badge">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        OWASP準拠
+      </div>
+      <div class="trust-badge">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        AI × 人間の二段構え
+      </div>
+      <div class="trust-badge">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        AI/LLM診断対応
+      </div>
+      <div class="trust-badge">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        初回見積・ヒアリング無料
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: Terminal -->
+  <div class="hero-terminal-wrap" id="hero-terminal-wrap">
+    <div class="hero-terminal">
+      <div class="terminal-bar">
+        <span class="t-dot r"></span>
+        <span class="t-dot y"></span>
+        <span class="t-dot g"></span>
+        <span class="t-title">balcony_scan.sh</span>
+      </div>
+      <div class="terminal-body" id="terminal-body">
+        <div class="t-line"><span class="prompt">$</span><span class="cmd">./pentest --target api.client.com</span></div>
+        <div class="t-line"><span class="comment"># Initializing vulnerability scan...</span></div>
+        <div class="t-line"><span class="ok">[✓]</span><span>Auth bypass test → PASS</span></div>
+        <div class="t-line"><span class="warn">[!]</span><span>IDOR detected → /api/orders/{id}</span></div>
+        <div class="t-line"><span class="err">[✗]</span><span>Prompt injection → VULNERABLE</span></div>
+        <div class="t-line"><span class="warn">[!]</span><span>CORS misconfigured → origin:*</span></div>
+        <div class="t-line"><span class="ok">[✓]</span><span>SQL injection → PASS</span></div>
+        <div class="t-line"><span class="err">[✗]</span><span>Privilege escalation → FOUND</span></div>
+        <div class="t-line"><span class="comment"># Generating report...</span></div>
+        <div class="t-line"><span class="prompt">$</span><span class="cursor"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUSTED BY -->
+<section class="trusted-section" id="trusted">
+  <div class="trusted-inner">
+    <div class="reveal"><div class="section-label trusted-label">Trusted By</div></div>
+    <h2 class="trusted-title reveal d1">導入実績</h2>
+    <div class="trusted-badges">
+      <div class="trusted-badge reveal d1">
+        <div class="trusted-badge-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>
+        </div>
+        <div class="trusted-badge-label">金融機関</div>
+        <div class="trusted-badge-text">信用金庫への導入実績</div>
+      </div>
+      <div class="trusted-badge reveal d2">
+        <div class="trusted-badge-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg>
+        </div>
+        <div class="trusted-badge-label">システムインテグレーター</div>
+        <div class="trusted-badge-text">SIerへの導入実績</div>
+      </div>
+    </div>
+    <p class="trusted-note reveal d3">規制業種・エンタープライズを含むお客様に、直接ご契約いただいています。</p>
+    <div class="trusted-cta reveal d3"><a href="#contact" class="btn-primary">無料相談を申し込む</a></div>
+  </div>
+</section>
+
+<!-- WHO WE HELP -->
+<section class="who-section" style="padding:80px 64px" id="who">
+  <div class="who-inner">
+    <div class="who-lead reveal">こんな方に選ばれています</div>
+    <div class="who-cards">
+      <div class="who-card reveal d1">
+        <div class="who-card-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z"/></svg>
+          生成AI機能を開発・提供している
+        </div>
+        <div class="who-card-text">LLMを組み込んだサービスのプロンプトインジェクションや情報漏洩リスクを専門的に診断します。</div>
+      </div>
+      <div class="who-card reveal d2">
+        <div class="who-card-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          スタートアップ・中小企業である
+        </div>
+        <div class="who-card-text">大手セキュリティ企業ほどのコストをかけずに、実力派ハッカーによる手動診断が受けられます。</div>
+      </div>
+      <div class="who-card reveal d3">
+        <div class="who-card-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>
+          監査・コンプライアンス対応が必要である
+        </div>
+        <div class="who-card-text">金融機関等の規制業種で求められる説明責任に耐える、再現手順・影響・修正方針を明記した報告書を提出します。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY BALCONY -->
+<section class="diff-section" id="diff">
+  <div class="reveal"><div class="section-label">Why Balcony</div></div>
+  <h2 class="section-title reveal d1">選ばれる<span class="ta">理由</span></h2>
+  <p class="section-desc reveal d2">ツールのスキャン結果を並べるだけの診断はしません。AIが業務ロジックを読み解いて攻撃パターンを広げ、人間が再現性と業務影響を見極めます。</p>
+
+  <div class="diff-grid">
+    <div class="diff-card reveal">
+      <div class="diff-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--c1)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
+        </svg>
+      </div>
+      <div class="diff-title">AIレッドチームの実績</div>
+      <div class="diff-text">OpenAI・Grok・Anthropicのレッドチームに参画した経験を持つエンジニアが診断を担当します。AI提供元から正式な認可を受け、最先端のAI診断を活用。プロンプトインジェクションをはじめとするLLM特有の脆弱性を、攻撃者の視点で検証します。</div>
+      <div class="diff-tag">Redteam Certified</div>
+    </div>
+
+    <div class="diff-card reveal d1">
+      <div class="diff-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--c1)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v3l2 2"/>
+        </svg>
+      </div>
+      <div class="diff-title">AIと人間の二段構え</div>
+      <div class="diff-text">攻撃パターンの生成と探索にはAIを使い、検出した事象は必ず人が手で再現して確認します。AIが見落としを減らし、人が誤検知を落とす。ビジネスロジックの欠陥や複合的な権限昇格など、スキャナーでは到達できない脆弱性まで踏み込みます。</div>
+      <div class="diff-tag">AI + Human</div>
+    </div>
+
+    <div class="diff-card reveal d2">
+      <div class="diff-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--c1)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/><circle cx="15" cy="15" r="2"/>
+        </svg>
+      </div>
+      <div class="diff-title">生成AIシステムへの専門対応</div>
+      <div class="diff-text">LLMを組み込んだシステムの診断に早期から対応。プロンプトインジェクション・ジェイルブレイク・エージェント逸脱・RAGデータ汚染など、AI固有の攻撃ベクタを包括的に検証します。</div>
+      <div class="diff-tag">AI-Native Security</div>
+    </div>
+
+    <div class="diff-card reveal d3">
+      <div class="diff-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--c1)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <div class="diff-title">少数精鋭による適正価格</div>
+      <div class="diff-text">少数精鋭チームで管理コスト・間接費用を最小化。浮いたコストをお客様への価格に還元し、高品質な診断をリーズナブルにご提供します。</div>
+      <div class="diff-tag">Lean &amp; Efficient</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="reveal"><div class="section-label">Services</div></div>
+  <h2 class="section-title reveal d1">診断<span class="ta">サービス</span></h2>
+  <p class="section-desc reveal d2">OWASP WSTG / OWASP Top 10 / OWASP API Security Top 10 / OWASP ASVS に準拠した4カテゴリの包括的な脆弱性診断を提供します。</p>
+
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-num">// 01</div>
+      <div class="service-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--c1)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M7 8h4M7 11h2"/>
+        </svg>
+      </div>
+      <div class="service-name">Webアプリ診断</div>
+      <div class="service-summary">Webサイト全体のセキュリティを包括的に検証します</div>
+      <ul class="service-items">
+        <li>認証・セッション管理（Cookie属性, CSRF, トークン寿命/ローテーション）</li>
+        <li>認可・権限昇格（ロール別の水平・垂直昇格, IDOR）</li>
+        <li>入力検証・注入（XSS, SQLi, OS Injection, ファイルアップロード）</li>
+        <li>セキュリティヘッダ（CSP, CORS, HSTS, 情報露出）</li>
+        <li>業務ロジックの整合性（確定/解除/割付/CSV取込など副作用のある操作）</li>
+      </ul>
+      <div class="service-std">OWASP WSTG / ASVS</div>
+    </div>
+
+    <div class="service-card reveal d1">
+      <div class="service-num">// 02</div>
+      <div class="service-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--c1)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+        </svg>
+      </div>
+      <div class="service-name">API診断</div>
+      <div class="service-summary">APIエンドポイントの認証・認可・データ保護を検証します</div>
+      <ul class="service-items">
+        <li>認証/認可（トークン・スコープ・所有者強制）</li>
+        <li>Mass Assignment / BOLA / BFLA</li>
+        <li>ペイロード検証（型・境界・サイズ）</li>
+        <li>エラー情報露出・レート制御</li>
+        <li>SSRF / IMDSv2 / CORS / 監査イベント適正化</li>
+      </ul>
+      <div class="service-std">OWASP API Security Top 10</div>
+    </div>
+
+    <div class="service-card reveal d2">
+      <div class="service-num">// 03</div>
+      <div class="service-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--c1)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z"/>
+        </svg>
+      </div>
+      <div class="service-name">クラウド診断</div>
+      <div class="service-summary">AWS / GCP / Azure の設定・構成をセキュリティ監査します</div>
+      <ul class="service-items">
+        <li>CISベンチマーク基準の認定スキャン</li>
+        <li>脆弱性スキャン・機微情報スキャン</li>
+        <li>パッチ適用状況の確認</li>
+        <li>認証情報探索・ストレージの悪用確認</li>
+        <li>誤設定されたサービスの悪用リスク評価</li>
+      </ul>
+      <div class="service-std">CIS Benchmarks</div>
+    </div>
+
+    <div class="service-card reveal d3">
+      <div class="service-num">// 04</div>
+      <div class="service-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--c1)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="8" rx="2"/>
+          <path d="M6 6h.01"/>
+          <path d="M2 14h20"/>
+          <path d="M6 18h.01"/>
+          <path d="M2 18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4H2v4z"/>
+          <path d="M12 6v12"/>
+        </svg>
+      </div>
+      <div class="service-name">プラットフォーム診断</div>
+      <div class="service-summary">サーバー・ネットワーク基盤の安全性を確認します</div>
+      <ul class="service-items">
+        <li>ポートスキャン（開放ポート・潜在リスク洗い出し）</li>
+        <li>メールサーバー（不正中継・暗号化設定確認）</li>
+        <li>DNSサーバー（キャッシュポイズニング・なりすまし防止）</li>
+        <li>Webサーバー（既知脆弱性・不要ポート・ソフトウェア構成）</li>
+        <li>FW・FTPサーバーの通信制御・認証設定の妥当性確認</li>
+      </ul>
+      <div class="service-std">OWASP Top 10</div>
+    </div>
+  </div>
+
+</section>
+
+<!-- AI SECTION -->
+<section class="ai-section" id="ai">
+  <div class="ai-inner">
+    <div>
+      <div class="reveal"><div class="section-label">AI Security</div></div>
+      <h2 class="section-title reveal d1">生成AI時代の<br><span class="ta">新たな脅威</span></h2>
+      <p class="section-desc reveal d2" id="ai-desc">LLMを組み込んだシステムには、従来の診断では対応できない攻撃ベクタが存在します。Balconyは業界最前線のAIセキュリティ専門家が対応します。</p>
+      <div class="ai-features">
+        <div class="ai-feature reveal d1">
+          <div class="ai-feat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--c2)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="ai-feature-title">プロンプトインジェクション</div>
+            <div class="ai-feature-text">Direct / Indirect インジェクションによる命令乗っ取り、システムプロンプト漏洩、ガードレール回避を検証します。</div>
+          </div>
+        </div>
+        <div class="ai-feature reveal d2">
+          <div class="ai-feat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--c2)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/><circle cx="12" cy="16" r="1" fill="var(--c2)"/>
+            </svg>
+          </div>
+          <div>
+            <div class="ai-feature-title">エージェント逸脱・権限昇格</div>
+            <div class="ai-feature-text">AIエージェントが外部ツールやAPIを通じて意図しない操作を行う「Agentic Attack」シナリオを網羅的に検証します。</div>
+          </div>
+        </div>
+        <div class="ai-feature reveal d3">
+          <div class="ai-feat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--c2)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/>
+            </svg>
+          </div>
+          <div>
+            <div class="ai-feature-title">RAG・ベクトルDB汚染</div>
+            <div class="ai-feature-text">RAGシステムへのデータポイズニング、埋め込み操作、ナレッジベース改ざんのリスクを評価します。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- DELIVERABLES -->
+<section class="deliv-section" id="deliverables">
+  <div class="reveal"><div class="section-label">Deliverables</div></div>
+  <h2 class="section-title reveal d1">想定<span class="ta">成果物</span></h2>
+  <p class="section-desc reveal d2">診断の透明性を最大化するため、発見の都度ご報告し、是正対応が完了するまで一貫してサポートします。</p>
+
+  <div class="deliv-grid">
+    <div class="deliv-card reveal">
+      <div class="deliv-icon">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--c1)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+          <polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+        </svg>
+      </div>
+      <div class="deliv-title">中間レポート</div>
+      <div class="deliv-text">診断中に発見した主要所見を速報として共有。早期是正が望ましい事項は診断完了を待たず即時お伝えします。</div>
+    </div>
+
+    <div class="deliv-card reveal d1">
+      <div class="deliv-icon">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--c1)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+        </svg>
+      </div>
+      <div class="deliv-title">最終報告書</div>
+      <div class="deliv-text">診断結果のサマリーと技術詳細（再現手順・影響・修正方針）をまとめた報告書を提出します。</div>
+    </div>
+
+    <div class="deliv-card hl reveal d2">
+      <div class="deliv-icon">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--c4)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M1 4v6h6"/><path d="M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4-4.64 4.36A9 9 0 0 1 3.51 15"/>
+        </svg>
+      </div>
+      <div class="deliv-title green">無償再確認</div>
+      <div class="deliv-text">是正後の同一スコープ再診断を、診断完了から3ヶ月以内であれば無償で実施します。</div>
+    </div>
+  </div>
+</section>
+
+<!-- FREE DIAGNOSIS -->
+<section class="free-diag-section" id="free-diag">
+  <div class="free-diag-inner">
+    <div>
+      <div class="reveal"><div class="section-label">Free Assessment</div></div>
+      <h2 class="section-title reveal d1">見積時に<br>無料<span class="ta">診断</span></h2>
+      <p class="section-desc reveal d2">お見積りのヒアリング時に、対象システムの一部を実際に診断。脆弱性が見つかった場合はその場で情報をお伝えします。</p>
+      <div class="fdp-list">
+        <div class="fdp-item reveal d1">
+          <div class="fdp-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="var(--c4)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+            </svg>
+          </div>
+          <div>
+            <div class="fdp-title">契約前に診断品質を確認</div>
+            <div class="fdp-text">見積りの段階で実際に手を動かして診断。技術力を見てから発注を判断できます。</div>
+          </div>
+        </div>
+        <div class="fdp-item reveal d2">
+          <div class="fdp-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="var(--c4)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
+            </svg>
+          </div>
+          <div>
+            <div class="fdp-title">自社のリスクを具体的に把握</div>
+            <div class="fdp-text">発見された脆弱性の深刻度や影響範囲を共有。「実際にどんなリスクがあるのか」を肌感覚で理解できます。</div>
+          </div>
+        </div>
+        <div class="fdp-item reveal d3">
+          <div class="fdp-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="var(--c4)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+            </svg>
+          </div>
+          <div>
+            <div class="fdp-title">セキュリティ対策の検討材料に</div>
+            <div class="fdp-text">見つかった事実をもとに、対策の必要性や優先度を社内で具体的に議論できます。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal from-right">
+      <div class="findings-preview">
+        <div class="fp-head">// 検出所見の例</div>
+        <div class="fp-row"><span class="fp-sev crit">CRITICAL</span><span class="fp-row-title">認証バイパス</span></div>
+        <div class="fp-row"><span class="fp-sev crit">CRITICAL</span><span class="fp-row-title">プロンプトインジェクション</span></div>
+        <div class="fp-row"><span class="fp-sev high">HIGH</span><span class="fp-row-title">IDOR（安全でない直接オブジェクト参照）</span></div>
+        <div class="fp-row"><span class="fp-sev med">MEDIUM</span><span class="fp-row-title">CORS設定不備</span></div>
+        <div class="fp-note">* 見積り時の診断で実際に検出された所見のイメージです</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section" id="faq" itemscope itemtype="https://schema.org/FAQPage">
+  <div class="faq-inner">
+    <div class="reveal"><div class="section-label">FAQ</div></div>
+    <h2 class="section-title reveal d1">よくある<span class="ta">質問</span></h2>
+    <div class="faq-list">
+
+      <div class="faq-item reveal" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <div class="faq-q">
+          <span class="faq-q-text" itemprop="name">金融機関でも利用できますか？</span>
+          <div class="faq-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </div>
+        </div>
+        <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">はい。信用金庫を含む金融機関への導入実績があります。監査・当局対応の説明資料として利用できる品質の報告書を提出し、本番環境への影響を最小化した診断スケジュールにも対応します。</div></div>
+      </div>
+
+      <div class="faq-item reveal d1" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <div class="faq-q">
+          <span class="faq-q-text" itemprop="name">診断期間はどのくらいかかりますか？</span>
+          <div class="faq-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </div>
+        </div>
+        <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">診断対象の規模や複雑さにより異なりますが、概ね1か月〜2か月程度が目安です。まずはヒアリングの上、スコープに合わせた見積をご提示します。</div></div>
+      </div>
+
+      <div class="faq-item reveal d2" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <div class="faq-q">
+          <span class="faq-q-text" itemprop="name">本番環境での診断はできますか？</span>
+          <div class="faq-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </div>
+        </div>
+        <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">本番環境・ステージング環境どちらでも対応可能です。本番環境での診断は業務影響を最小化するスケジュール調整を行い、破壊的な操作は原則行いません。詳細はヒアリング時にご確認ください。</div></div>
+      </div>
+
+      <div class="faq-item reveal d3" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <div class="faq-q">
+          <span class="faq-q-text" itemprop="name">診断結果はどのような形式で受け取れますか？</span>
+          <div class="faq-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </div>
+        </div>
+        <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">発見した脆弱性ごとに、深刻度・再現手順・影響範囲・修正方針を記載した最終報告書をご提出します。また、診断期間中に発見した重大な脆弱性は中間レポートとして都度即時共有します。</div></div>
+      </div>
+
+      <div class="faq-item reveal d4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <div class="faq-q">
+          <span class="faq-q-text" itemprop="name">費用の目安はどのくらいですか？</span>
+          <div class="faq-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </div>
+        </div>
+        <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">診断対象の規模・スコープによって大きく異なるため、まずは無料ヒアリングの上でお見積りをご提示しています。初回相談・見積は費用が発生しません。また、見積り時に無料で一部診断を実施します。</div></div>
+      </div>
+
+    </div>
+    <div class="faq-cta reveal"><a href="#contact" class="btn-primary">無料相談を申し込む</a></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div>
+      <div class="reveal"><div class="section-label">Contact</div></div>
+      <h2 class="section-title reveal d1">まずは<br>無料<span class="ta">相談</span></h2>
+      <p class="section-desc reveal d2" style="margin-top:24px">診断範囲・スコープのヒアリングから見積まで無料で対応します。お気軽にご連絡ください。</p>
+      <div class="benefit-list reveal d3">
+        <div class="benefit-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          初回ヒアリング・見積は無料
+        </div>
+        <div class="benefit-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          見積時に対象システムの一部を無料で診断
+        </div>
+        <div class="benefit-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          診断スコープのカスタマイズに対応
+        </div>
+        <div class="benefit-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          3ヶ月以内の是正再確認は無償対応
+        </div>
+        <div class="benefit-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          発見した脆弱性は都度即時報告
+        </div>
+        <div class="benefit-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          中間レポートによる早期是正支援
+        </div>
+      </div>
+      <div class="reveal d4" style="display:flex;flex-direction:column;gap:28px;margin-top:56px">
+        <div>
+          <div class="ci-label">Website</div>
+          <div class="ci-val">https://www.balcony.co.jp/</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal from-right">
+      <form class="contact-form" id="contact-form">
+        <input type="hidden" name="_subject" value="【Balcony】お問い合わせが届きました">
+        <input type="hidden" name="_language" value="ja">
+        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+        <div style="position:absolute;left:-9999px" aria-hidden="true">
+          <input type="text" name="website" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label class="form-label">会社名 *</label>
+          <input type="text" name="company" class="form-input" placeholder="株式会社〇〇" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">お名前 *</label>
+          <input type="text" name="name" class="form-input" placeholder="山田 太郎" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">メールアドレス *</label>
+          <input type="email" name="email" class="form-input" placeholder="taro@example.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">電話番号</label>
+          <input type="tel" name="phone" class="form-input" placeholder="03-xxxx-xxxx">
+        </div>
+        <div class="form-group">
+          <label class="form-label">診断対象・ご要望</label>
+          <textarea name="message" class="form-textarea" placeholder="例：Webアプリ・API・クラウド（AWS）の脆弱性診断を検討しています。生成AI機能も組み込まれており、プロンプトインジェクションの診断も希望しています。"></textarea>
+        </div>
+        <button type="submit" class="btn-primary" id="submit-btn" style="width:100%;text-align:center;padding:22px;font-size:17px">送信する →</button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">BALCONY</div>
+    <div class="footer-center">
+      <a href="../">コーポレートトップ</a>
+      <a href="../company/">会社概要</a>
+      <a href="../service/">サービス</a>
+      <a href="../news/">ニュース</a>
+      <a href="../blog/">Blog</a>
+      <a href="../contact/">お問い合わせ</a>
+    </div>
+    <div class="footer-copy">© 2025 Balcony合同会社. All Rights Reserved.</div>
+  </div>
+</footer>
+
+<script src="main.js" defer></script>
+</body>
+</html>
