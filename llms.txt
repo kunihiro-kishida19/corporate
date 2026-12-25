@@ -75,7 +75,7 @@ A: 診断対象の規模・スコープによって大きく異なるため、�
 - [サイバー攻撃は"いつ来るか"の問題——経営層が知るべきセキュリティ対策の全体像と優先順位](https://balcony.co.jp/blog/security-comprehensive-guide.html)
 - [生成AI時代の企業情報ガバナンス：「守り」と「攻め」のバランスをどう設計するか](https://balcony.co.jp/blog/ai-governance-balance.html)
 - [ChatGPTを入れたのにDXが進まない──CXOが問うべき「変革の本質」](https://balcony.co.jp/blog/dx-transformation-reality.html)
-- [脆弱性診断とは？種類・費用・選び方をわかりやすく解説](https://balcony.co.jp/blog/vulnerability-assessment-guide.html)
+- [脆弱性診断とは？種類・選び方・費用の決まり方](https://balcony.co.jp/blog/vulnerability-assessment-guide.html)
 
 ## ページ一覧
 
