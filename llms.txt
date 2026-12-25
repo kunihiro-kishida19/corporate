@@ -7,7 +7,7 @@
 - 社名: Balcony合同会社
 - 所在地: 東京都稲城市坂浜4-22-7
 - 代表: 岸田 邦裕
-- 設立: 2022年10月
+- 設立: 2023年1月
 - メール: info@balcony.co.jp
 - ウェブサイト: https://balcony.co.jp/
 
@@ -73,6 +73,8 @@ A: 診断対象の規模・スコープによって大きく異なるため、�
 - [AI駆動開発の一つの解 ― 20人月→2人月にした、探索と実装を分離する開発フレームワーク](https://balcony.co.jp/blog/ai-driven-hybrid-development.html)
 - [AI文明は社会をどう変えるか ― エージェント経済・国家・リベラルアーツの視点から](https://balcony.co.jp/blog/ai-civilization-liberal-arts.html)
 - [サイバー攻撃は"いつ来るか"の問題——経営層が知るべきセキュリティ対策の全体像と優先順位](https://balcony.co.jp/blog/security-comprehensive-guide.html)
+- [生成AI時代の企業情報ガバナンス：「守り」と「攻め」のバランスをどう設計するか](https://balcony.co.jp/blog/ai-governance-balance.html)
+- [ChatGPTを入れたのにDXが進まない──CXOが問うべき「変革の本質」](https://balcony.co.jp/blog/dx-transformation-reality.html)
 - [脆弱性診断とは？種類・費用・選び方をわかりやすく解説](https://balcony.co.jp/blog/vulnerability-assessment-guide.html)
 
 ## ページ一覧

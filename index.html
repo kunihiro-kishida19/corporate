@@ -397,6 +397,11 @@
     </a>
   </div>
   <div class="news-list" id="news-preview-list">
+    <!-- NEWS PREVIEW:START -->
+    <a href="news/20260101.html" class="news-item reveal"><div class="news-date">2026.01.01</div><div class="news-title">新年のご挨拶</div></a>
+    <a href="news/20251101.html" class="news-item reveal d1"><div class="news-date">2025.11.01</div><div class="news-title">脆弱性診断サービスの提供を開始　SHARE Security株式会社と協業</div></a>
+    <a href="news/20250301.html" class="news-item reveal d2"><div class="news-date">2025.03.01</div><div class="news-title">株式会社PORTAMENTと協業を開始　NewCrews、OpsGuideの販売代理店に</div></a>
+    <!-- NEWS PREVIEW:END -->
   </div>
 </section>
 
@@ -455,28 +460,6 @@
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
 </a>
 
-<script src="js/news-data.js"></script>
-<script>
-(function() {
-  var list = document.getElementById('news-preview-list');
-  if (!list || typeof NEWS_DATA === 'undefined') return;
-  var items = NEWS_DATA.slice(0, 3);
-  items.forEach(function(n, i) {
-    var a = document.createElement('a');
-    a.href = 'news/' + n.id + '.html';
-    a.className = 'news-item reveal' + (i > 0 ? ' d' + i : '');
-    var dateDiv = document.createElement('div');
-    dateDiv.className = 'news-date';
-    dateDiv.textContent = n.date;
-    var titleDiv = document.createElement('div');
-    titleDiv.className = 'news-title';
-    titleDiv.textContent = n.title;
-    a.appendChild(dateDiv);
-    a.appendChild(titleDiv);
-    list.appendChild(a);
-  });
-})();
-</script>
 <script src="js/main.js"></script>
 </body>
 </html>

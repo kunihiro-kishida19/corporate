@@ -288,3 +288,14 @@ footer{background:var(--g1)}
   .footer-inner{grid-template-columns:1fr}
   .contact-cta-btns{flex-direction:column;align-items:center}
 }
+
+/* ── BLOG: 著者・関連記事 ── */
+.blog-article-meta{flex-wrap:wrap}
+.blog-article-author{font-size:15px;color:var(--text-l)}
+.blog-article-author a{color:var(--g1);text-decoration:underline;text-underline-offset:3px}
+.blog-related{margin:48px 0 0;padding:28px 24px;border:1px solid var(--border-l);border-radius:8px}
+.blog-related-title{font-size:18px;font-weight:700;color:var(--text-b);margin-bottom:12px}
+.blog-article-section .blog-related ul{list-style:none;margin:0;padding:0}
+.blog-article-section .blog-related li{margin:0;padding:10px 0;border-top:1px solid var(--border-l);font-size:17px;line-height:1.7}
+.blog-related a{color:var(--g1)}
+.blog-related a:hover{text-decoration:underline}
